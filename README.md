@@ -5,6 +5,10 @@ An **end-to-end** data engineering and analytics project built from scratch nati
 
 ![E-Commerce Customer Analytics Dashboard](https://github.com/BenjapornW/Snowflake-dbt-ecommerce-elt-/blob/main/e-commerce-cust-dashboard.png)
 
+## Architecture & Data Flow
+
+![Snowflake Native dbt E-Commerce ELT Architecture](https://github.com/BenjapornW/Snowflake-dbt-ecommerce-elt-/blob/main/ecommerce-elt-architecture.svg)
+
 ## What This Project Does
 
 1. **Infrastructure & Git Setup (`build_steps/00_setup.sql`):** Configures Snowflake roles (`ACCOUNTADMIN` / `SYSADMIN`), provisions the `ECOMMERCE_WH` virtual warehouse, creates `ECOMMERCE_DB` with isolated `DEV` and `PROD` schemas, and connects this GitHub repository directly to Snowsight Workspaces.

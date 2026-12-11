@@ -1,0 +1,158 @@
+
+
+============================== 01:09:22.360633 | 0dd76464-7fff-4cd4-a7f9-6ec4d3c817d9 ==============================
+[0m01:09:22.360633 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m01:09:22.361253 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_02f3cj0y', 'debug': 'False', 'fail_fast': 'False', 'log_path': '/tmp/dbt/logs', 'warn_error': 'None', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'False', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt ', 'target_path': 'None', 'introspect': 'True', 'send_anonymous_usage_stats': 'False'}
+[0m01:09:22.490799 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m01:09:22.552079 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m01:09:22.976113 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m01:09:22.976878 [info ] [Dummy-1   ]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m01:09:23.904465 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m01:09:23.905826 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m01:09:23.934431 [info ] [Dummy-1   ]: Found 4 models, 3 sources, 474 macros
+[0m01:09:23.935894 [info ] [Dummy-1   ]: 
+[0m01:09:23.936226 [info ] [Dummy-1   ]: Concurrency: 4 threads (target='dev')
+[0m01:09:23.936474 [info ] [Dummy-1   ]: 
+[0m01:09:23.936942 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m01:09:23.941581 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_ECOMMERCE_DB'
+[0m01:09:24.004720 [debug] [ThreadPool]: Using snowflake connection "list_ECOMMERCE_DB"
+[0m01:09:24.005095 [debug] [ThreadPool]: On list_ECOMMERCE_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "connection_name": "list_ECOMMERCE_DB"} */
+show terse schemas in database ECOMMERCE_DB
+    limit 10000
+[0m01:09:24.005371 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:09:24.285676 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 0.280 seconds
+[0m01:09:24.288995 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_ECOMMERCE_DB_DEV'
+[0m01:09:24.298443 [debug] [ThreadPool]: Using snowflake connection "list_ECOMMERCE_DB_DEV"
+[0m01:09:24.298780 [debug] [ThreadPool]: On list_ECOMMERCE_DB_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "connection_name": "list_ECOMMERCE_DB_DEV"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m01:09:24.299047 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m01:09:24.627981 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.329 seconds
+[0m01:09:24.631422 [debug] [ThreadPool]: Using snowflake connection "list_ECOMMERCE_DB_DEV"
+[0m01:09:24.631771 [debug] [ThreadPool]: On list_ECOMMERCE_DB_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "connection_name": "list_ECOMMERCE_DB_DEV"} */
+show objects in ECOMMERCE_DB.DEV
+    limit 10000
+    
+;
+[0m01:09:24.679772 [debug] [ThreadPool]: SQL status: SUCCESS 0 in 0.048 seconds
+[0m01:09:24.681011 [debug] [ThreadPool]: Using snowflake connection "list_ECOMMERCE_DB_DEV"
+[0m01:09:24.681309 [debug] [ThreadPool]: On list_ECOMMERCE_DB_DEV: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "connection_name": "list_ECOMMERCE_DB_DEV"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m01:09:24.726978 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.045 seconds
+[0m01:09:24.736402 [debug] [Thread-2 (]: Began running node model.snowflake_dbt_ecommerce_elt.silver_customer
+[0m01:09:24.736792 [debug] [Thread-3 (]: Began running node model.snowflake_dbt_ecommerce_elt.silver_line_items
+[0m01:09:24.737185 [debug] [Thread-4 (]: Began running node model.snowflake_dbt_ecommerce_elt.silver_orders
+[0m01:09:24.737669 [info ] [Thread-2 (]: 1 of 4 START sql table model DEV.silver_customer ............................... [RUN]
+[0m01:09:24.738098 [info ] [Thread-3 (]: 2 of 4 START sql table model DEV.silver_line_items ............................. [RUN]
+[0m01:09:24.738547 [info ] [Thread-4 (]: 3 of 4 START sql table model DEV.silver_orders ................................. [RUN]
+[0m01:09:24.738981 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_ECOMMERCE_DB_DEV, now model.snowflake_dbt_ecommerce_elt.silver_customer)
+[0m01:09:24.739335 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly list_ECOMMERCE_DB, now model.snowflake_dbt_ecommerce_elt.silver_line_items)
+[0m01:09:24.739724 [debug] [Thread-4 (]: Acquiring new snowflake connection 'model.snowflake_dbt_ecommerce_elt.silver_orders'
+[0m01:09:24.740030 [debug] [Thread-2 (]: Began compiling node model.snowflake_dbt_ecommerce_elt.silver_customer
+[0m01:09:24.740309 [debug] [Thread-3 (]: Began compiling node model.snowflake_dbt_ecommerce_elt.silver_line_items
+[0m01:09:24.740596 [debug] [Thread-4 (]: Began compiling node model.snowflake_dbt_ecommerce_elt.silver_orders
+[0m01:09:24.747087 [debug] [Thread-2 (]: Writing injected SQL for node "model.snowflake_dbt_ecommerce_elt.silver_customer"
+[0m01:09:24.750115 [debug] [Thread-3 (]: Writing injected SQL for node "model.snowflake_dbt_ecommerce_elt.silver_line_items"
+[0m01:09:24.753130 [debug] [Thread-4 (]: Writing injected SQL for node "model.snowflake_dbt_ecommerce_elt.silver_orders"
+[0m01:09:24.754518 [debug] [Thread-2 (]: Began executing node model.snowflake_dbt_ecommerce_elt.silver_customer
+[0m01:09:24.755011 [debug] [Thread-3 (]: Began executing node model.snowflake_dbt_ecommerce_elt.silver_line_items
+[0m01:09:24.755371 [debug] [Thread-4 (]: Began executing node model.snowflake_dbt_ecommerce_elt.silver_orders
+[0m01:09:24.780338 [debug] [Thread-2 (]: Writing runtime sql for node "model.snowflake_dbt_ecommerce_elt.silver_customer"
+[0m01:09:24.783185 [debug] [Thread-3 (]: Writing runtime sql for node "model.snowflake_dbt_ecommerce_elt.silver_line_items"
+[0m01:09:24.785971 [debug] [Thread-4 (]: Writing runtime sql for node "model.snowflake_dbt_ecommerce_elt.silver_orders"
+[0m01:09:24.787625 [debug] [Thread-2 (]: Using snowflake connection "model.snowflake_dbt_ecommerce_elt.silver_customer"
+[0m01:09:24.788362 [debug] [Thread-3 (]: Using snowflake connection "model.snowflake_dbt_ecommerce_elt.silver_line_items"
+[0m01:09:24.788959 [debug] [Thread-4 (]: Using snowflake connection "model.snowflake_dbt_ecommerce_elt.silver_orders"
+[0m01:09:24.789303 [debug] [Thread-2 (]: On model.snowflake_dbt_ecommerce_elt.silver_customer: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "node_id": "model.snowflake_dbt_ecommerce_elt.silver_customer"} */
+create or replace transient table ECOMMERCE_DB.DEV.silver_customer
+         as
+        (SELECT
+    c_custkey AS customer_id,
+    c_name AS customer_name,
+    c_nationkey AS nation_id,
+    c_acctbal AS account_balance,
+    c_mktsegment AS market_segment
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.customer
+        );
+[0m01:09:24.789653 [debug] [Thread-3 (]: On model.snowflake_dbt_ecommerce_elt.silver_line_items: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "node_id": "model.snowflake_dbt_ecommerce_elt.silver_line_items"} */
+create or replace transient table ECOMMERCE_DB.DEV.silver_line_items
+         as
+        (SELECT
+    l_orderkey AS order_id,
+    l_partkey AS part_id,
+    l_linenumber AS line_number,
+    l_quantity AS quantity,
+    l_extendedprice AS extended_price,
+    l_discount AS discount
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.lineitem
+        );
+[0m01:09:24.789991 [debug] [Thread-4 (]: On model.snowflake_dbt_ecommerce_elt.silver_orders: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "node_id": "model.snowflake_dbt_ecommerce_elt.silver_orders"} */
+create or replace transient table ECOMMERCE_DB.DEV.silver_orders
+         as
+        (SELECT
+    o_orderkey AS order_id,
+    o_custkey AS customer_id,
+    o_orderstatus AS order_status,
+    o_totalprice AS total_price,
+    o_orderdate AS order_date
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.orders
+        );
+[0m01:09:24.790788 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m01:09:25.726203 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.936 seconds
+[0m01:09:25.743144 [info ] [Thread-2 (]: 1 of 4 OK created sql table model DEV.silver_customer .......................... [[32mSUCCESS 1[0m in 1.00s]
+[0m01:09:25.743660 [debug] [Thread-2 (]: Finished running node model.snowflake_dbt_ecommerce_elt.silver_customer
+[0m01:09:25.919035 [debug] [Thread-4 (]: SQL status: SUCCESS 1 in 1.128 seconds
+[0m01:09:25.921076 [info ] [Thread-4 (]: 3 of 4 OK created sql table model DEV.silver_orders ............................ [[32mSUCCESS 1[0m in 1.18s]
+[0m01:09:25.921544 [debug] [Thread-4 (]: Finished running node model.snowflake_dbt_ecommerce_elt.silver_orders
+[0m01:09:26.358305 [debug] [Thread-3 (]: SQL status: SUCCESS 1 in 1.568 seconds
+[0m01:09:26.360684 [info ] [Thread-3 (]: 2 of 4 OK created sql table model DEV.silver_line_items ........................ [[32mSUCCESS 1[0m in 1.62s]
+[0m01:09:26.361176 [debug] [Thread-3 (]: Finished running node model.snowflake_dbt_ecommerce_elt.silver_line_items
+[0m01:09:26.362076 [debug] [Thread-5 (]: Began running node model.snowflake_dbt_ecommerce_elt.golden_model
+[0m01:09:26.363047 [info ] [Thread-5 (]: 4 of 4 START sql table model DEV.golden_model .................................. [RUN]
+[0m01:09:26.363581 [debug] [Thread-5 (]: Acquiring new snowflake connection 'model.snowflake_dbt_ecommerce_elt.golden_model'
+[0m01:09:26.363905 [debug] [Thread-5 (]: Began compiling node model.snowflake_dbt_ecommerce_elt.golden_model
+[0m01:09:26.367690 [debug] [Thread-5 (]: Writing injected SQL for node "model.snowflake_dbt_ecommerce_elt.golden_model"
+[0m01:09:26.368214 [debug] [Thread-5 (]: Began executing node model.snowflake_dbt_ecommerce_elt.golden_model
+[0m01:09:26.371205 [debug] [Thread-5 (]: Writing runtime sql for node "model.snowflake_dbt_ecommerce_elt.golden_model"
+[0m01:09:26.372145 [debug] [Thread-5 (]: Using snowflake connection "model.snowflake_dbt_ecommerce_elt.golden_model"
+[0m01:09:26.372491 [debug] [Thread-5 (]: On model.snowflake_dbt_ecommerce_elt.golden_model: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "snowflake_dbt_ecommerce_elt", "target_name": "dev", "node_id": "model.snowflake_dbt_ecommerce_elt.golden_model"} */
+create or replace transient table ECOMMERCE_DB.DEV.golden_model
+         as
+        (SELECT
+    c.customer_id,
+    c.customer_name,
+    c.market_segment,
+    COUNT(DISTINCT o.order_id) AS total_orders,
+    COALESCE(SUM(l.extended_price * (1 - l.discount)), 0) AS net_revenue
+FROM ECOMMERCE_DB.DEV.silver_customer c
+LEFT JOIN ECOMMERCE_DB.DEV.silver_orders o
+    ON c.customer_id = o.customer_id
+LEFT JOIN ECOMMERCE_DB.DEV.silver_line_items l
+    ON o.order_id = l.order_id
+GROUP BY 1, 2, 3
+        );
+[0m01:09:26.372796 [debug] [Thread-5 (]: Opening a new connection, currently in state init
+[0m01:09:27.751318 [debug] [Thread-5 (]: SQL status: SUCCESS 1 in 1.378 seconds
+[0m01:09:27.753503 [info ] [Thread-5 (]: 4 of 4 OK created sql table model DEV.golden_model ............................. [[32mSUCCESS 1[0m in 1.39s]
+[0m01:09:27.753998 [debug] [Thread-5 (]: Finished running node model.snowflake_dbt_ecommerce_elt.golden_model
+[0m01:09:27.756614 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m01:09:27.757034 [debug] [Dummy-1   ]: Connection 'model.snowflake_dbt_ecommerce_elt.silver_line_items' was left open.
+[0m01:09:27.757338 [debug] [Dummy-1   ]: On model.snowflake_dbt_ecommerce_elt.silver_line_items: Close
+[0m01:09:27.757586 [debug] [Dummy-1   ]: Connection 'model.snowflake_dbt_ecommerce_elt.silver_customer' was left open.
+[0m01:09:27.757814 [debug] [Dummy-1   ]: On model.snowflake_dbt_ecommerce_elt.silver_customer: Close
+[0m01:09:27.758020 [debug] [Dummy-1   ]: Connection 'model.snowflake_dbt_ecommerce_elt.silver_orders' was left open.
+[0m01:09:27.758235 [debug] [Dummy-1   ]: On model.snowflake_dbt_ecommerce_elt.silver_orders: Close
+[0m01:09:27.758486 [debug] [Dummy-1   ]: Connection 'model.snowflake_dbt_ecommerce_elt.golden_model' was left open.
+[0m01:09:27.758698 [debug] [Dummy-1   ]: On model.snowflake_dbt_ecommerce_elt.golden_model: Close
+[0m01:09:27.759004 [info ] [Dummy-1   ]: 
+[0m01:09:27.759276 [info ] [Dummy-1   ]: Finished running 4 table models in 0 hours 0 minutes and 3.82 seconds (3.82s).
+[0m01:09:27.760003 [debug] [Dummy-1   ]: Command end result
+[0m01:09:27.776572 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m01:09:27.777910 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m01:09:27.782071 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m01:09:27.782404 [info ] [Dummy-1   ]: 
+[0m01:09:27.782775 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m01:09:27.783028 [info ] [Dummy-1   ]: 
+[0m01:09:27.783295 [info ] [Dummy-1   ]: Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[0m01:09:27.784347 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 5.4747376, "process_in_blocks": "0", "process_kernel_time": 0.59, "process_mem_max_rss": "514424", "process_out_blocks": "0", "process_user_time": 3.69}
+[0m01:09:27.784719 [debug] [Dummy-1   ]: Command `cli run` succeeded at 01:09:27.784583 after 5.48 seconds
+[0m01:09:27.785033 [debug] [Dummy-1   ]: Flushing usage events

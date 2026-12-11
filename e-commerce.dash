@@ -1,0 +1,803 @@
+{
+  "spec_version": 2,
+  "spec_revision": 24,
+  "package_version": "2.24.2",
+  "version": 2,
+  "title": "E-Commerce Customer Analytics",
+  "tabs": [
+    {
+      "tab_id": "tab-0",
+      "title": "",
+      "tiles": [
+        {
+          "tile_id": "chart-4627a83de053",
+          "title": "Net Revenue by Market Segment",
+          "type": "chart",
+          "spec": {
+            "mark": "bar",
+            "encoding": {
+              "color": {
+                "field": "MARKET_SEGMENT",
+                "type": "nominal"
+              },
+              "x": {
+                "field": "MARKET_SEGMENT",
+                "type": "nominal"
+              },
+              "y": {
+                "field": "TOTAL_NET_REVENUE",
+                "type": "quantitative",
+                "aggregate": "sum",
+                "axis": {
+                  "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                },
+                "stack": false
+              },
+              "tooltip": [
+                {
+                  "field": "MARKET_SEGMENT"
+                },
+                {
+                  "field": "TOTAL_NET_REVENUE",
+                  "aggregate": "sum"
+                },
+                {
+                  "field": "MARKET_SEGMENT"
+                }
+              ],
+              "xOffset": {
+                "field": "MARKET_SEGMENT",
+                "type": "nominal"
+              }
+            },
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "sum",
+                    "as": "__barCategoryTotal",
+                    "field": "TOTAL_NET_REVENUE"
+                  }
+                ],
+                "groupby": [
+                  "MARKET_SEGMENT"
+                ]
+              },
+              {
+                "window": [
+                  {
+                    "op": "dense_rank",
+                    "as": "__barCategoryRank"
+                  }
+                ],
+                "sort": [
+                  {
+                    "field": "__barCategoryTotal",
+                    "order": "descending"
+                  },
+                  {
+                    "field": "MARKET_SEGMENT",
+                    "order": "ascending"
+                  }
+                ]
+              },
+              {
+                "calculate": "datum.__barCategoryRank <= 10 ? datum[\"MARKET_SEGMENT\"] : \"Other\"",
+                "as": "MARKET_SEGMENT"
+              }
+            ],
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "grouped-bar"
+              }
+            }
+          },
+          "datasources": [
+            "ds-chart-4627a83de053"
+          ]
+        },
+        {
+          "tile_id": "chart-053eeaf26be4",
+          "title": "Top 10 Customers by Revenue",
+          "type": "table",
+          "spec": {
+            "columns": [
+              {
+                "field": "CUSTOMER_NAME",
+                "label": "CUSTOMER_NAME",
+                "width": 150
+              },
+              {
+                "field": "MARKET_SEGMENT",
+                "label": "MARKET_SEGMENT",
+                "width": 147
+              },
+              {
+                "field": "TOTAL_ORDERS",
+                "label": "TOTAL_ORDERS",
+                "width": 126
+              },
+              {
+                "field": "NET_REVENUE",
+                "label": "NET_REVENUE",
+                "width": 120
+              }
+            ]
+          },
+          "datasources": [
+            "ds-chart-053eeaf26be4"
+          ]
+        },
+        {
+          "tile_id": "chart-6b47ea4cbcff",
+          "title": "Monthly Net Revenue Trend",
+          "type": "chart",
+          "spec": {
+            "mark": "line",
+            "encoding": {
+              "x": {
+                "scale": {
+                  "type": "utc"
+                },
+                "field": "ORDER_MONTH",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "MONTHLY_NET_REVENUE",
+                "type": "quantitative",
+                "aggregate": "sum",
+                "axis": {
+                  "labelExpr": "abs(datum.value) >= 1000 ? format(datum.value, '.3~s') : format(datum.value, '')"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "ORDER_MONTH"
+                },
+                {
+                  "field": "MONTHLY_NET_REVENUE",
+                  "aggregate": "sum"
+                }
+              ]
+            },
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "data": {
+              "name": "values"
+            },
+            "title": "",
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "line"
+              }
+            }
+          },
+          "datasources": [
+            "ds-chart-6b47ea4cbcff"
+          ]
+        },
+        {
+          "tile_id": "chart-8b3323e0258d",
+          "title": "Total Net Revenue:",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['TOTAL_NET_REVENUE']) && isNumber(datum['TOTAL_NET_REVENUE'])) ? (abs(datum['TOTAL_NET_REVENUE']) >= 1e9 ? format(datum['TOTAL_NET_REVENUE'] / 1e9, '.0f') + 'B' : abs(datum['TOTAL_NET_REVENUE']) >= 1e6 ? format(datum['TOTAL_NET_REVENUE'] / 1e6, '.0f') + 'M' : abs(datum['TOTAL_NET_REVENUE']) >= 1e3 ? format(datum['TOTAL_NET_REVENUE'] / 1e3, '.0f') + 'K' : format(datum['TOTAL_NET_REVENUE'], ',.0f')) : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['TOTAL_NET_REVENUE']) && isNumber(datum['TOTAL_NET_REVENUE'])) ? format(datum['TOTAL_NET_REVENUE'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['TOTAL_NET_REVENUE']) && isNumber(datum['TOTAL_NET_REVENUE'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "TOTAL_NET_REVENUE",
+                  "labelField": "",
+                  "format": "decimal",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": ""
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-8b3323e0258d"
+          ]
+        },
+        {
+          "tile_id": "chart-ab4f1704adc5",
+          "title": "Total Orders",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['TOTAL_ORDERS']) && isNumber(datum['TOTAL_ORDERS'])) ? (abs(datum['TOTAL_ORDERS']) >= 1e9 ? format(datum['TOTAL_ORDERS'] / 1e9, '.0f') + 'B' : abs(datum['TOTAL_ORDERS']) >= 1e6 ? format(datum['TOTAL_ORDERS'] / 1e6, '.0f') + 'M' : abs(datum['TOTAL_ORDERS']) >= 1e3 ? format(datum['TOTAL_ORDERS'] / 1e3, '.0f') + 'K' : format(datum['TOTAL_ORDERS'], ',.0f')) : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['TOTAL_ORDERS']) && isNumber(datum['TOTAL_ORDERS'])) ? format(datum['TOTAL_ORDERS'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['TOTAL_ORDERS']) && isNumber(datum['TOTAL_ORDERS'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartConfig": {
+                  "dataLabels": {
+                    "enabled": false
+                  },
+                  "format": {
+                    "abbreviateNumbers": true
+                  }
+                },
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "TOTAL_ORDERS",
+                  "labelField": "",
+                  "format": "decimal",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": ""
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-ab4f1704adc5"
+          ]
+        },
+        {
+          "tile_id": "chart-c2703ef8ee6a",
+          "title": "Total Active Customers",
+          "type": "chart",
+          "spec": {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "width": 400,
+            "height": 200,
+            "padding": 0,
+            "params": [
+              {
+                "name": "__scorecard_reveal",
+                "value": 1
+              },
+              {
+                "name": "__scorecard_pulse",
+                "value": 0
+              }
+            ],
+            "data": {
+              "name": "values"
+            },
+            "transform": [
+              {
+                "calculate": "(isValid(datum['TOTAL_CUSTOMERS']) && isNumber(datum['TOTAL_CUSTOMERS'])) ? (abs(datum['TOTAL_CUSTOMERS']) >= 1e9 ? format(datum['TOTAL_CUSTOMERS'] / 1e9, '.0f') + 'B' : abs(datum['TOTAL_CUSTOMERS']) >= 1e6 ? format(datum['TOTAL_CUSTOMERS'] / 1e6, '.0f') + 'M' : abs(datum['TOTAL_CUSTOMERS']) >= 1e3 ? format(datum['TOTAL_CUSTOMERS'] / 1e3, '.0f') + 'K' : format(datum['TOTAL_CUSTOMERS'], ',.0f')) : 'N/A'",
+                "as": "bigNumberText"
+              },
+              {
+                "calculate": "(isValid(datum['TOTAL_CUSTOMERS']) && isNumber(datum['TOTAL_CUSTOMERS'])) ? format(datum['TOTAL_CUSTOMERS'], ',.0f') : 'N/A'",
+                "as": "bigNumberFullText"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__toneKey"
+              },
+              {
+                "calculate": "!(isValid(datum['TOTAL_CUSTOMERS']) && isNumber(datum['TOTAL_CUSTOMERS'])) ? '#5d6a85' : ('#1e252f')",
+                "as": "__numberColor"
+              },
+              {
+                "calculate": "'neutral'",
+                "as": "__chartKey"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__lineColor"
+              },
+              {
+                "calculate": "'#3580f2'",
+                "as": "__chartColor"
+              }
+            ],
+            "layer": [
+              {
+                "name": "scorecard_number",
+                "transform": [
+                  {
+                    "window": [
+                      {
+                        "op": "row_number",
+                        "as": "__row"
+                      }
+                    ]
+                  },
+                  {
+                    "filter": "datum.__row == 1"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fontWeight": 550,
+                  "fontSize": {
+                    "expr": "width >= 140 ? 36 : (width >= 90 ? 24 : 14)"
+                  },
+                  "limit": {
+                    "expr": "width - 8"
+                  },
+                  "color": {
+                    "expr": "datum['__numberColor']"
+                  }
+                },
+                "encoding": {
+                  "x": {
+                    "value": {
+                      "expr": "width / 2"
+                    }
+                  },
+                  "y": {
+                    "value": {
+                      "expr": "(height + 28) / 2"
+                    }
+                  },
+                  "text": {
+                    "field": "bigNumberText"
+                  }
+                }
+              }
+            ],
+            "config": {
+              "view": {
+                "stroke": null
+              },
+              "mark": {
+                "tooltip": false
+              }
+            },
+            "usermeta": {
+              "snowflake": {
+                "chartType": "scorecard",
+                "scorecardConfig": {
+                  "currentColumn": "TOTAL_CUSTOMERS",
+                  "labelField": "",
+                  "format": "decimal",
+                  "deltaColorMode": "increasesBetter",
+                  "comparisonMode": "manual",
+                  "prevColumn": "",
+                  "seriesField": "",
+                  "seriesBucketField": "",
+                  "seriesValueField": ""
+                },
+                "fullTextMarks": [
+                  {
+                    "mark": "scorecard_number_marks",
+                    "field": "bigNumberFullText"
+                  }
+                ]
+              }
+            },
+            "title": ""
+          },
+          "datasources": [
+            "ds-chart-c2703ef8ee6a"
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": {
+    "market_segment": {
+      "label": "market_segment",
+      "mode": "multi_select",
+      "valueType": "STRING",
+      "options": {
+        "source": "query",
+        "datasources": [
+          "ds-market-segment-options"
+        ]
+      }
+    }
+  },
+  "layout": {
+    "tab-0": {
+      "meta": {
+        "default": true
+      },
+      "positions": {
+        "chart-4627a83de053": {
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 5
+        },
+        "chart-053eeaf26be4": {
+          "x": 6,
+          "y": 4,
+          "w": 6,
+          "h": 5
+        },
+        "chart-6b47ea4cbcff": {
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2
+        },
+        "chart-8b3323e0258d": {
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-ab4f1704adc5": {
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        },
+        "chart-c2703ef8ee6a": {
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 2
+        }
+      }
+    }
+  },
+  "datasources": {
+    "ds-chart-4627a83de053": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "MARKET_SEGMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TOTAL_CUSTOMERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TOTAL_ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TOTAL_NET_REVENUE",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT\n    market_segment,\n    COUNT(customer_id) AS total_customers,\n    SUM(total_orders) AS total_orders,\n    ROUND(SUM(net_revenue), 2) AS total_net_revenue\nFROM ECOMMERCE_DB.PROD.GOLDEN_MODEL\nGROUP BY market_segment\nORDER BY total_net_revenue DESC;\n",
+      "filter_bindings": []
+    },
+    "ds-chart-053eeaf26be4": {
+      "type": "sql",
+      "sql": "SELECT\n    customer_name,\n    market_segment,\n    total_orders,\n    ROUND(net_revenue, 2) AS net_revenue\nFROM ECOMMERCE_DB.PROD.GOLDEN_MODEL\nWHERE {{ filter('market_segment') }}\nORDER BY net_revenue DESC\nLIMIT 10;\n",
+      "filter_bindings": [
+        {
+          "filter_id": "market_segment"
+        }
+      ],
+      "columns": [
+        {
+          "name": "CUSTOMER_NAME",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "MARKET_SEGMENT",
+          "type": "VARCHAR"
+        },
+        {
+          "name": "TOTAL_ORDERS",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NET_REVENUE",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-6b47ea4cbcff": {
+      "type": "sql",
+      "sql": "SELECT\n    DATE_TRUNC('MONTH', o.order_date) AS order_month,\n    ROUND(SUM(l.extended_price * (1 - l.discount)), 2) AS monthly_net_revenue\nFROM ECOMMERCE_DB.PROD.SILVER_ORDERS o\nJOIN ECOMMERCE_DB.PROD.SILVER_LINE_ITEMS l\n    ON o.order_id = l.order_id\nGROUP BY 1\nORDER BY 1;\n\n",
+      "filter_bindings": [],
+      "columns": [
+        {
+          "name": "ORDER_MONTH",
+          "type": "DATE"
+        },
+        {
+          "name": "MONTHLY_NET_REVENUE",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ds-chart-8b3323e0258d": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "TOTAL_NET_REVENUE",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT ROUND(SUM(net_revenue), 2) AS total_net_revenue\nFROM ECOMMERCE_DB.PROD.GOLDEN_MODEL\nWHERE {{ filter('market_segment') }};\n",
+      "filter_bindings": [
+        {
+          "filter_id": "market_segment"
+        }
+      ]
+    },
+    "ds-chart-ab4f1704adc5": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "TOTAL_ORDERS",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT SUM(total_orders) AS total_orders\nFROM ECOMMERCE_DB.PROD.GOLDEN_MODEL\nWHERE {{ filter('market_segment') }};\n\n",
+      "filter_bindings": [
+        {
+          "filter_id": "market_segment"
+        }
+      ]
+    },
+    "ds-chart-c2703ef8ee6a": {
+      "type": "sql",
+      "columns": [
+        {
+          "name": "TOTAL_CUSTOMERS",
+          "type": "NUMBER"
+        }
+      ],
+      "sql": "SELECT COUNT(DISTINCT customer_id) AS total_customers\nFROM ECOMMERCE_DB.PROD.GOLDEN_MODEL\nWHERE total_orders > 0\n  AND {{ filter('market_segment') }};\n",
+      "filter_bindings": [
+        {
+          "filter_id": "market_segment"
+        }
+      ]
+    },
+    "ds-market-segment-options": {
+      "type": "sql",
+      "sql": "SELECT DISTINCT market_segment\nFROM ECOMMERCE_DB.PROD.GOLDEN_MODEL\nORDER BY 1;",
+      "filter_bindings": []
+    }
+  },
+  "siArtifactId": "90a2fac9-36be-4481-a8e1-acce3912149a",
+  "siArtifactIdempotencyKey": "7a5d8c90-4a51-4b0f-8b89-5366ebc40317"
+}

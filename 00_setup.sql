@@ -1,5 +1,5 @@
 -- =====================================================================
--- 00_setup.sql: Environment & Git Setup for Snowflake Native dbt Project
+-- 00_setup.sql: Environment Setup for Snowflake Native dbt Project
 -- =====================================================================
 
 -- 1. Account-level permissions (requires ACCOUNTADMIN)

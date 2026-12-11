@@ -1,0 +1,21 @@
+name: 'snowflake_dbt_ecommerce_elt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'snowflake_dbt_ecommerce_elt'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  snowflake_dbt_ecommerce_elt:
+    staging:
+      +materialized: table
+    marts:
+      +materialized: table

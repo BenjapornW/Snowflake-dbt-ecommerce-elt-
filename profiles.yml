@@ -1,0 +1,21 @@
+snowflake_dbt_ecommerce_elt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: 'not needed'
+      user: 'not needed'
+      role: SYSADMIN
+      database: ECOMMERCE_DB
+      schema: DEV
+      warehouse: ECOMMERCE_WH
+      threads: 4
+    prod:
+      type: snowflake
+      account: 'not needed'
+      user: 'not needed'
+      role: SYSADMIN
+      database: ECOMMERCE_DB
+      schema: PROD
+      warehouse: ECOMMERCE_WH
+      threads: 4

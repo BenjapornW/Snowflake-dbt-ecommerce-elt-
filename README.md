@@ -1,5 +1,5 @@
 # End-to-End Snowflake Native dbt E-Commerce ELT Pipeline
-![E-Commerce Project Cover](https://github.com/BenjapornW/ecommerce-project-cover-floating.png)
+![ecommerce-project-cover-floating](./ecommerce-project-cover-floating.png)
 
 
 An **end-to-end** data engineering and analytics project built from scratch natively inside **Snowflake**—taking raw e-commerce records through dbt Core transformations, automated Snowflake Task scheduling, and an interactive Snowsight BI dashboard with zero external infrastructure.
